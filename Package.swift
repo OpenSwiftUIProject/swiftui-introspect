@@ -14,9 +14,18 @@ let package = Package(
 	products: [
 		.library(name: "SwiftUIIntrospect", targets: ["SwiftUIIntrospect"]),
 	],
+	traits: [
+		.trait(name: "OpenSwiftUI", description: "Build introspection for OpenSwiftUI views."),
+	],
+	dependencies: [
+		.package(url: "https://github.com/OpenSwiftUIProject/OpenSwiftUI-spm.git", from: "0.27.0"),
+	],
 	targets: [
 		.target(
 			name: "SwiftUIIntrospect",
+			dependencies: [
+				.product(name: "OpenSwiftUI", package: "OpenSwiftUI-spm", condition: .when(traits: ["OpenSwiftUI"])),
+			],
 			path: "Sources",
 		),
 	],

@@ -1,4 +1,8 @@
+#if OpenSwiftUI
+public import OpenSwiftUI
+#else
 public import SwiftUI
+#endif
 
 /// The scope of introspection i.e. where introspect should look to find
 /// the desired target view relative to the applied `.introspect(...)`
