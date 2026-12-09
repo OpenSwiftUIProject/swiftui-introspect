@@ -8,6 +8,8 @@ SwiftUI Introspect
 
 SwiftUI Introspect lets you access the underlying UIKit or AppKit view for a SwiftUI view.
 
+This fork of [SwiftUI Introspect](https://github.com/siteline/swiftui-introspect) adds opt-in support for [OpenSwiftUI](https://github.com/OpenSwiftUIProject/OpenSwiftUI).
+
 - [How it works](#how-it-works)
 - [Install](#install)
 - [View Types](#view-types)
@@ -63,16 +65,14 @@ SwiftUI Introspect is suitable for production. It does not use private APIs. It 
 Install
 -------
 
-Add `SwiftUIIntrospect` to your Swift Package Manager dependencies:
+Add this fork to `Package.swift` with the `OpenSwiftUI` trait.
 
 ```swift
-.package(url: "https://github.com/siteline/swiftui-introspect", from: "27.0.0"),
-```
-
-Then, add the dependency to your target:
-
-```swift
-.product(name: "SwiftUIIntrospect", package: "swiftui-introspect"),
+.package(
+  url: "https://github.com/OpenSwiftUIProject/swiftui-introspect",
+  branch: "main",
+  traits: ["OpenSwiftUI"]
+),
 ```
 
 View Types
@@ -365,5 +365,3 @@ Here are some popular open source libraries powered by SwiftUI Introspect:
 - [PopupView](https://github.com/exyte/PopupView)
 
 If you're working on a library built on SwiftUI Introspect or know of one, feel free to submit a PR adding it to the list.
-
-For [OpenSwiftUI](https://github.com/OpenSwiftUIProject/OpenSwiftUI) apps, the OpenSwiftUI project maintains [a fork with OpenSwiftUI support](https://github.com/OpenSwiftUIProject/swiftui-introspect).
