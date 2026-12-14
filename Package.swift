@@ -5,7 +5,7 @@ import PackageDescription
 let package = Package(
 	name: "swiftui-introspect",
 	platforms: [
-		.iOS(.v13),
+		.iOS(.v15),
 		.macCatalyst(.v13),
 		.macOS(.v12),
 		.tvOS(.v13),
